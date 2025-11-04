@@ -1,0 +1,221 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+' Clase Main
+class Main {
+  - controller: Controller
+  + {static} main(args: String[]): void
+}
+
+' Clase Controller
+class Controller {
+  - devices: ArrayList<Device>
+  - view: View
+  + Controller()
+  - initializeDevices(): void
+  + listAllDevices(): void
+  + searchDeviceById(id: String): Device
+  + searchDeviceByName(name: String): ArrayList<Device>
+  + sortByPowerConsumption(): void
+  + showMenu(): void
+}
+
+' Clase View
+class View {
+  - scanner: Scanner
+  + View()
+  + displayMenu(): void
+  + getOption(): int
+  + displayDeviceList(devices: ArrayList<Device>): void
+  + displayDevice(device: Device): void
+  + displayMessage(message: String): void
+  + getStringInput(prompt: String): String
+  + displayError(error: String): void
+}
+
+' Clase abstracta Device
+abstract class Device {
+  # id: String
+  # name: String
+  # manufacturer: String
+  # powerConsumption: double
+  # installationDate: String
+  # status: String
+  + Device(id: String, name: String, manufacturer: String, powerConsumption: double, installationDate: String, status: String)
+  + getId(): String
+  + getName(): String
+  + getManufacturer(): String
+  + getPowerConsumption(): double
+  + getInstallationDate(): String
+  + getStatus(): String
+  + setStatus(status: String): void
+  + toString(): String
+  + compareTo(other: Device): int
+  + {abstract} getDeviceType(): String
+}
+
+' Interfaces
+interface Measurable {
+  + takeMeasurement(): String
+  + getLastMeasurement(): String
+  + calibrate(): boolean
+}
+
+interface Actionable {
+  + executeAction(action: String): boolean
+  + stopAction(): boolean
+  + getActionStatus(): String
+}
+
+interface Recordable {
+  + startRecording(): boolean
+  + stopRecording(): boolean
+  + getRecordedData(): String
+  + clearRecords(): boolean
+}
+
+interface Comparable<Device> {
+  + compareTo(other: Device): int
+}
+
+' Clase SoilSensor
+class SoilSensor {
+  - depth: double
+  - soilMoisture: double
+  - phLevel: double
+  - nutrients: String
+  - sector: String
+  + SoilSensor(id: String, name: String, manufacturer: String, powerConsumption: double, installationDate: String, status: String, depth: double, soilMoisture: double, phLevel: double, nutrients: String, sector: String)
+  + getDeviceType(): String
+  + takeMeasurement(): String
+  + getLastMeasurement(): String
+  + calibrate(): boolean
+  + startRecording(): boolean
+  + stopRecording(): boolean
+  + getRecordedData(): String
+  + clearRecords(): boolean
+  + getDepth(): double
+  + getSector(): String
+}
+
+' Clase WeatherStation
+class WeatherStation {
+  - height: double
+  - temperature: double
+  - humidity: double
+  - pressure: double
+  - windSpeed: double
+  - lastMeasurement: String
+  + WeatherStation(id: String, name: String, manufacturer: String, powerConsumption: double, installationDate: String, status: String, height: double, temperature: double, humidity: double, pressure: double, windSpeed: double, lastMeasurement: String)
+  + getDeviceType(): String
+  + takeMeasurement(): String
+  + getLastMeasurement(): String
+  + calibrate(): boolean
+  + startRecording(): boolean
+  + stopRecording(): boolean
+  + getRecordedData(): String
+  + clearRecords(): boolean
+  + getHeight(): double
+}
+
+' Clase IrrigationDrone
+class IrrigationDrone {
+  - waterCapacity: double
+  - flightAutonomy: int
+  - coverageArea: double
+  - currentWaterLevel: double
+  - gpsCoordinates: String
+  + IrrigationDrone(id: String, name: String, manufacturer: String, powerConsumption: double, installationDate: String, status: String, waterCapacity: double, flightAutonomy: int, coverageArea: double, currentWaterLevel: double, gpsCoordinates: String)
+  + getDeviceType(): String
+  + executeAction(action: String): boolean
+  + stopAction(): boolean
+  + getActionStatus(): String
+  + startRecording(): boolean
+  + stopRecording(): boolean
+  + getRecordedData(): String
+  + clearRecords(): boolean
+  + refillWater(liters: double): boolean
+  + getWaterCapacity(): double
+}
+
+' Clase MonitoringDrone
+class MonitoringDrone {
+  - cameraResolution: String
+  - spectralBands: int
+  - flightAutonomy: int
+  - storageCapacity: int
+  - lastImageCount: int
+  + MonitoringDrone(id: String, name: String, manufacturer: String, powerConsumption: double, installationDate: String, status: String, cameraResolution: String, spectralBands: int, flightAutonomy: int, storageCapacity: int, lastImageCount: int)
+  + getDeviceType(): String
+  + startRecording(): boolean
+  + stopRecording(): boolean
+  + getRecordedData(): String
+  + clearRecords(): boolean
+  + getCameraResolution(): String
+  + getSpectralBands(): int
+}
+
+' Clase ValveController
+class ValveController {
+  - valveType: String
+  - flowRate: double
+  - maxPressure: double
+  - isOpen: boolean
+  - sectorAssigned: String
+  + ValveController(id: String, name: String, manufacturer: String, powerConsumption: double, installationDate: String, status: String, valveType: String, flowRate: double, maxPressure: double, isOpen: boolean, sectorAssigned: String)
+  + getDeviceType(): String
+  + executeAction(action: String): boolean
+  + stopAction(): boolean
+  + getActionStatus(): String
+  + isValveOpen(): boolean
+  + getFlowRate(): double
+}
+
+' Clase SprayingDrone
+class SprayingDrone {
+  - tankCapacity: double
+  - sprayWidth: double
+  - flightAutonomy: int
+  - currentLoad: double
+  - applicationRate: double
+  + SprayingDrone(id: String, name: String, manufacturer: String, powerConsumption: double, installationDate: String, status: String, tankCapacity: double, sprayWidth: double, flightAutonomy: int, currentLoad: double, applicationRate: double)
+  + getDeviceType(): String
+  + executeAction(action: String): boolean
+  + stopAction(): boolean
+  + getActionStatus(): String
+  + startRecording(): boolean
+  + stopRecording(): boolean
+  + getRecordedData(): String
+  + clearRecords(): boolean
+  + refillTank(liters: double): boolean
+  + getTankCapacity(): double
+}
+
+' Relaciones de composición y asociación
+Main *-- Controller
+Controller *-- View
+Controller o-- "1..*" Device
+
+' Relaciones de herencia
+Device <|-- SoilSensor
+Device <|-- WeatherStation
+Device <|-- IrrigationDrone
+Device <|-- MonitoringDrone
+Device <|-- ValveController
+Device <|-- SprayingDrone
+
+' Implementación de interfaces
+Device ..|> Comparable
+SoilSensor ..|> Measurable
+SoilSensor ..|> Recordable
+WeatherStation ..|> Measurable
+WeatherStation ..|> Recordable
+IrrigationDrone ..|> Actionable
+IrrigationDrone ..|> Recordable
+MonitoringDrone ..|> Recordable
+ValveController ..|> Actionable
+SprayingDrone ..|> Actionable
+SprayingDrone ..|> Recordable
+
+@enduml
